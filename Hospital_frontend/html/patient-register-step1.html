@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Step 1: Details</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+<nav class="bg-blue-600 px-6 py-4 shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex items-center text-white">
+        <span class="material-icons mr-2">local_hospital</span>
+        <h1 class="text-xl font-bold">AI Discharge Registration</h1>
+    </div>
+</nav>
+
+<main class="max-w-4xl mx-auto py-12 px-4">
+    <div class="flex items-center justify-center mb-12">
+        <div class="flex flex-col items-center"><div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">1</div><span class="text-xs mt-2 font-bold text-blue-600">Details</span></div>
+        <div class="w-24 h-1 bg-slate-200 mx-2"></div>
+        <div class="flex flex-col items-center"><div class="w-10 h-10 bg-slate-200 text-slate-500 rounded-full flex items-center justify-center font-bold">2</div><span class="text-xs mt-2 text-slate-500">Doctor</span></div>
+        <div class="w-24 h-1 bg-slate-200 mx-2"></div>
+        <div class="flex flex-col items-center"><div class="w-10 h-10 bg-slate-200 text-slate-500 rounded-full flex items-center justify-center font-bold">3</div><span class="text-xs mt-2 text-slate-500">Payment</span></div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-xl p-8">
+        <h2 class="text-2xl font-bold mb-6 text-slate-800">Step 1: Patient Information</h2>
+        
+        <form id="step1Form" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700">Full Name</label>
+                    <input id="fullname" type="text" required class="w-full mt-1 p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Ravi Kumar">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700">Date of Birth</label>
+                    <input id="dob" type="date" required class="w-full mt-1 p-3 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700">Email</label>
+                    <input id="email" type="email" required class="w-full mt-1 p-3 border rounded-lg" placeholder="ravi@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700">Phone</label>
+                    <input id="phone" type="tel" required class="w-full mt-1 p-3 border rounded-lg" placeholder="+91 99999 99999">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-slate-700">Address</label>
+                    <textarea id="address" required rows="3" class="w-full mt-1 p-3 border rounded-lg" placeholder="Full residential address"></textarea>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-6">
+                <button type="submit" class="px-8 py-3 bg-blue-600 text-white font-bold rounded-lg shadow hover:bg-blue-700 transition flex items-center">
+                    Next Step <span class="material-icons ml-2">arrow_forward</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+    document.getElementById('step1Form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const data = {
+            fullname: document.getElementById('fullname').value,
+            dob: document.getElementById('dob').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            address: document.getElementById('address').value
+        };
+
+        // Save to temporary storage
+        sessionStorage.setItem('reg_step1', JSON.stringify(data));
+        
+        // Go to next page
+        window.location.href = 'patient-register-step2.html';
+    });
+</script>
+
+</body>
+</html>

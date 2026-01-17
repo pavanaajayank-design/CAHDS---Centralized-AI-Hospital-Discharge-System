@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Step 3: Payment</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+<nav class="bg-blue-600 px-6 py-4 shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex items-center text-white">
+        <span class="material-icons mr-2">local_hospital</span>
+        <h1 class="text-xl font-bold">AI Discharge Registration</h1>
+    </div>
+</nav>
+
+<main class="max-w-2xl mx-auto py-12 px-4">
+    <div class="flex items-center justify-center mb-12">
+        <div class="flex flex-col items-center"><div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">1</div><span class="text-xs mt-2 text-blue-600">Details</span></div>
+        <div class="w-24 h-1 bg-blue-600 mx-2"></div>
+        <div class="flex flex-col items-center"><div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">2</div><span class="text-xs mt-2 text-blue-600">Doctor</span></div>
+        <div class="w-24 h-1 bg-blue-600 mx-2"></div>
+        <div class="flex flex-col items-center"><div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">3</div><span class="text-xs mt-2 font-bold text-blue-600">Payment</span></div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-xl p-8 text-center">
+        <h2 class="text-2xl font-bold mb-4">Complete Registration</h2>
+        <p class="text-slate-500 mb-8">Scan the QR Code to pay the registration fee.</p>
+
+        <div class="bg-slate-100 p-8 rounded-xl inline-block mb-8">
+            <span class="material-icons text-9xl text-slate-800">qr_code_2</span>
+            <p class="font-mono text-sm mt-2">UPI: hospital@bank</p>
+        </div>
+
+        <div class="bg-blue-50 p-4 rounded-lg mb-8 text-left max-w-sm mx-auto">
+            <h3 class="font-bold text-blue-800 mb-2">Summary</h3>
+            <p class="text-sm text-blue-900" id="summaryName">Name: -</p>
+            <p class="text-sm text-blue-900" id="summaryDoc">Doctor: -</p>
+            <p class="text-sm text-blue-900 font-bold mt-2">Amount: ₹500</p>
+        </div>
+
+        <button onclick="completeRegistration()" class="w-full py-4 bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700 transition flex items-center justify-center text-lg">
+            Pay & Confirm Registration <span class="material-icons ml-2">check_circle</span>
+        </button>
+    </div>
+</main>
+
+<div id="successModal" class="fixed inset-0 bg-black/50 flex items-center justify-center hidden z-50">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full text-center shadow-2xl transform scale-100 transition-transform">
+        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="material-icons text-5xl text-green-600">verified</span>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800 mb-2">Registration Successful!</h2>
+        <p class="text-slate-500 mb-6">You have been successfully registered.</p>
+        
+        <div class="bg-slate-100 p-4 rounded-xl mb-6 border border-slate-200">
+            <p class="text-xs uppercase tracking-widest text-slate-500 font-bold mb-1">Your Patient ID</p>
+            <p class="text-3xl font-mono font-bold text-blue-600" id="generatedId">...</p>
+            <p class="text-xs text-red-500 mt-2 font-semibold">Please save this ID to Login!</p>
+        </div>
+
+        <button onclick="goToLogin()" class="w-full py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700">
+            Go to Login
+        </button>
+    </div>
+</div>
+
+<script>
+    // Load summary
+    const step1 = JSON.parse(sessionStorage.getItem('reg_step1') || '{}');
+    const step2 = JSON.parse(sessionStorage.getItem('reg_step2') || '{}');
+    
+    document.getElementById('summaryName').innerText = `Name: ${step1.fullname || 'Guest'}`;
+    document.getElementById('summaryDoc').innerText = `Doctor: ${step2.doctorName || 'Not Selected'}`;
+
+    function completeRegistration() {
+        // 1. Generate Unique ID (Numbers + Alphabets)
+        const uniqueId = "PAT" + Math.random().toString(36).substr(2, 6).toUpperCase();
+
+        // 2. Create Full Patient Object
+        const newPatient = {
+            id: uniqueId,
+            ...step1,
+            ...step2,
+            status: 'Admitted', // Initial status
+            dischargeRequest: false,
+            nurseName: null,
+            medications: null,
+            password: 'password123' // Default password for hackathon simplicity
+        };
+
+        // 3. Save to LocalStorage (Pseudo-Database)
+        let patients = JSON.parse(localStorage.getItem('patients') || '[]');
+        patients.push(newPatient);
+        localStorage.setItem('patients', JSON.stringify(patients));
+
+        // 4. Show Success Modal
+        document.getElementById('generatedId').innerText = uniqueId;
+        document.getElementById('successModal').classList.remove('hidden');
+    }
+
+    function goToLogin() {
+        window.location.href = 'login.html';
+    }
+</script>
+
+</body>
+</html>

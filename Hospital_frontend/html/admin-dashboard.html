@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 150px;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #1976d2;
+            margin: 10px 0;
+        }
+        .stat-label {
+            color: #666;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            letter-spacing: 1px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #555;
+        }
+    </style>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar" style="background: #333;">
+        <div class="logo">🛡️ Admin Console</div>
+        <div>
+           <a href="home.html">Home</a>
+           <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 40px; max-width: 1200px; margin: 0 auto;">
+        <h1>Hospital Overview</h1>
+        
+        <div id="stats-grid" style="display: flex; gap: 20px; margin-bottom: 40px; flex-wrap: wrap;">
+            <div class="stat-card">
+                <div class="stat-number" id="count-total">-</div>
+                <div class="stat-label">Total Patients</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="count-admitted">-</div>
+                <div class="stat-label">Admitted</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="count-discharged">-</div>
+                <div class="stat-label">Discharged</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number red" id="count-high-risk">-</div>
+                <div class="stat-label">High Risk</div>
+            </div>
+        </div>
+
+        <h2>All Patients</h2>
+        <div style="overflow-x: auto;">
+            <table id="patients-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Dept</th>
+                        <th>Doctor</th>
+                        <th>Nurse</th>
+                        <th>Status</th>
+                        <th>Risk</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Rows -->
+                    <tr><td colspan="7" style="text-align:center;">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin-dashboard.js"></script>
+    <script>
+        function logout() {
+            window.location.href = 'home.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hospital Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-100 h-screen flex items-center justify-center">
+
+<div class="bg-white p-8 rounded-xl shadow-xl w-96">
+  <h2 class="text-2xl font-bold mb-6 text-center text-blue-600">Hospital Login</h2>
+
+  <select id="role" class="w-full p-3 border rounded mb-4 bg-white" onchange="toggleFields()">
+    <option value="">Select Role</option>
+    <option value="patient">Patient</option>
+    <option value="doctor">Doctor</option>
+    <option value="nurse">Nurse</option>
+    <option value="admin">Admin</option>
+  </select>
+
+  <input id="userId" placeholder="ID / Username" class="w-full p-3 border rounded mb-4 hidden">
+  <input id="password" type="password" placeholder="Password" class="w-full p-3 border rounded mb-6 hidden">
+
+  <button onclick="login()" class="w-full bg-blue-600 text-white font-bold py-3 rounded hover:bg-blue-700 transition">Login</button>
+  
+  <p class="mt-4 text-center text-sm">New patient? <a href="patient-register-step1.html" class="text-blue-600 font-bold">Register here</a></p>
+</div>
+
+<script>
+    function toggleFields() {
+        document.getElementById('userId').classList.remove('hidden');
+        document.getElementById('password').classList.remove('hidden'); 
+    }
+
+    function login() {
+        const role = document.getElementById('role').value;
+        const id = document.getElementById('userId').value;
+        const pass = document.getElementById('password').value;
+
+        if(role === 'doctor' && pass === 'admin') window.location.href = 'doctor-dashboard.html';
+        else if(role === 'nurse' && pass === 'admin') window.location.href = 'nurse-dashboard.html';
+        else if(role === 'admin' && pass === 'admin') window.location.href = 'admin-dashboard.html';
+        else if(role === 'patient') {
+            // Check Local Storage
+            const patients = JSON.parse(localStorage.getItem('patients') || '[]');
+            const user = patients.find(p => p.id === id); // Simulating password check by just ID for now
+            
+            if(user) {
+                // Save current session
+                sessionStorage.setItem('currentUser', JSON.stringify(user));
+                window.location.href = 'patient.html';
+            } else {
+                alert("Invalid Patient ID");
+            }
+        }
+    }
+</script>
+</body>
+</html>

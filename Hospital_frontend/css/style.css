@@ -1,0 +1,143 @@
+/* =========================================
+   1. GLOBAL DEFAULTS
+   (Works with Tailwind to set base font)
+========================================= */
+body {
+  font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  background-color: #f4f6f8; /* Light grey background */
+  color: #333;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+/* =========================================
+   2. NAVBAR CUSTOMIZATION
+   Overriding Tailwind defaults for your blue brand color
+========================================= */
+nav {
+  background-color: #1976d2 !important; /* Your Brand Blue */
+  color: white !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+nav a {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #ffffff !important;
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+}
+
+/* =========================================
+   3. BUTTONS & INTERACTIVE ELEMENTS
+========================================= */
+button {
+  transition: all 0.2s ease-in-out;
+}
+
+button:active {
+  transform: scale(0.98); /* Click effect */
+}
+
+/* Primary Action Buttons */
+.bg-blue-600 {
+  background-color: #1976d2 !important;
+}
+
+.bg-blue-600:hover {
+  background-color: #1565c0 !important; /* Darker blue on hover */
+}
+
+/* =========================================
+   4. DASHBOARD CARDS (Doctor/Nurse Views)
+========================================= */
+.card, 
+.patient-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-bottom: 15px;
+}
+
+.card:hover, 
+.patient-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+  border-color: #1976d2;
+}
+
+/* Sidebar in dashboards */
+aside {
+  background: white;
+  border-right: 1px solid #e2e8f0;
+}
+
+/* =========================================
+   5. LOGIN & REGISTER FORMS
+========================================= */
+/* Target the specific container in login.html */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+input, select, textarea {
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #1976d2 !important;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1) !important;
+}
+
+/* =========================================
+   6. STATUS BADGES
+========================================= */
+/* Admitted */
+.status-admitted {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+/* Discharge Pending */
+.status-pending {
+  background-color: #fff3e0;
+  color: #e65100;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+/* Discharged */
+.status-discharged {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+}

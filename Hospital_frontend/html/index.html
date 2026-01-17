@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hospital Login</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="login-card">
+  <h2>Hospital Login</h2>
+
+  <!-- ROLE SELECTION -->
+  <select id="role" onchange="updateLoginForm()">
+    <option value="">Select Role</option>
+    <option value="doctor">Doctor</option>
+    <option value="nurse">Nurse</option>
+    <option value="patient">Patient</option>
+    <option value="admin">Admin</option>
+  </select>
+
+  <!-- USERNAME / PATIENT ID -->
+  <input id="username" placeholder="Username" style="display:none">
+  <input id="patientId" placeholder="Patient ID" style="display:none">
+
+  <!-- PASSWORD -->
+  <input id="password" type="password" placeholder="Password" style="display:none">
+
+  <button onclick="login()">Login</button>
+</div>
+
+<script src="../js/login.js"></script>
+</body>
+</html>

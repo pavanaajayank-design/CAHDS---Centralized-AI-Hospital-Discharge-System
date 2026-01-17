@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Step 2: Select Doctor</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+<nav class="bg-blue-600 px-6 py-4 shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex items-center text-white">
+        <span class="material-icons mr-2">local_hospital</span>
+        <h1 class="text-xl font-bold">AI Discharge Registration</h1>
+    </div>
+</nav>
+
+<main class="max-w-6xl mx-auto py-12 px-4">
+    <div class="flex items-center justify-center mb-12">
+        <div class="flex flex-col items-center"><div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">1</div><span class="text-xs mt-2 text-blue-600">Details</span></div>
+        <div class="w-24 h-1 bg-blue-600 mx-2"></div>
+        <div class="flex flex-col items-center"><div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">2</div><span class="text-xs mt-2 font-bold text-blue-600">Doctor</span></div>
+        <div class="w-24 h-1 bg-slate-200 mx-2"></div>
+        <div class="flex flex-col items-center"><div class="w-10 h-10 bg-slate-200 text-slate-500 rounded-full flex items-center justify-center font-bold">3</div><span class="text-xs mt-2 text-slate-500">Payment</span></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow h-fit">
+            <h2 class="font-bold text-lg mb-4">Filter By Department</h2>
+            <select id="deptSelect" class="w-full p-2 border rounded mb-4" onchange="filterDoctors()">
+                <option value="all">All Departments</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Dermatology">Dermatology</option>
+            </select>
+        </div>
+
+        <div class="lg:col-span-3">
+            <h2 class="text-2xl font-bold mb-6">Select a Specialist</h2>
+            <div id="doctorGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // Doctor Data
+    const doctors = [
+        { name: "Dr. Sreekand", dept: "Cardiology", exp: "15+ Years", degree: "MD, DM" },
+        { name: "Dr. Sarah Johnson", dept: "Cardiology", exp: "8+ Years", degree: "MBBS, MD" },
+        { name: "Dr. Michael Chen", dept: "Neurology", exp: "12+ Years", degree: "MS, MCH" },
+        { name: "Dr. Emily White", dept: "Dermatology", exp: "10+ Years", degree: "MD" }
+    ];
+
+    function renderDoctors(filter = 'all') {
+        const grid = document.getElementById('doctorGrid');
+        grid.innerHTML = '';
+
+        doctors.forEach(doc => {
+            if (filter === 'all' || doc.dept === filter) {
+                const card = `
+                <div class="bg-white rounded-xl shadow-lg border border-slate-100 overflow-hidden hover:border-blue-500 transition cursor-pointer flex flex-col" onclick="selectDoctor('${doc.name}', '${doc.dept}')">
+                    <div class="h-24 bg-gradient-to-r from-blue-50 to-slate-100 flex items-center justify-center">
+                        <span class="material-icons text-6xl text-slate-300">person</span>
+                    </div>
+                    <div class="p-6 flex-1">
+                        <h3 class="text-xl font-bold text-slate-800">${doc.name}</h3>
+                        <p class="text-blue-600 font-semibold text-sm mb-4">${doc.dept}</p>
+                        <div class="text-sm text-slate-500 space-y-1">
+                            <p>🎓 ${doc.degree}</p>
+                            <p>💼 ${doc.exp}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-t text-center text-blue-600 font-bold text-sm">
+                        Select Doctor →
+                    </div>
+                </div>`;
+                grid.innerHTML += card;
+            }
+        });
+    }
+
+    function filterDoctors() {
+        const dept = document.getElementById('deptSelect').value;
+        renderDoctors(dept);
+    }
+
+    function selectDoctor(name, dept) {
+        // Save step 2 data
+        const data = { doctorName: name, department: dept };
+        sessionStorage.setItem('reg_step2', JSON.stringify(data));
+        
+        // Go to payment
+        window.location.href = 'patient-register-step3.html';
+    }
+
+    // Initialize
+    renderDoctors('Cardiology'); // Default show cardiology as per example
+</script>
+
+</body>
+</html>
